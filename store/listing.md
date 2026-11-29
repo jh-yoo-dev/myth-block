@@ -8,7 +8,8 @@
 | 번들 ID / 패키지명 | dev.jhyoo.mythblock (바꾸려면 capacitor.config.json과 Xcode·Android Studio에서 같이 수정) |
 | 카테고리 | 게임 › 퍼즐 (보조: 캐주얼) |
 | 가격 | 무료 |
-| 연령 등급 | iOS 4+ / Google Play 전체이용가 (폭력·도박·광고 없음) |
+| 연령 등급 | iOS 4+ 예상 / Google Play 전체이용가 (모든 항목 '없음', 소환은 게임 코인만 사용·현금 결제 없음, 닉네임은 필터+신고 메일) |
+| 지원 기기 | iPhone 전용(iPad 미지원) |
 | 개인정보 처리방침 | https://jh-yoo-dev.github.io/myth-block/privacy.html |
 | 지원 URL | https://jh-yoo-dev.github.io/myth-block/ |
 | 지원 이메일 | jh.yoo.dev@gmail.com |
@@ -65,7 +66,8 @@
 This is a block puzzle game. No login, no ads, no in-app purchases. An optional weekly leaderboard uses an anonymous ID and a user-chosen nickname; users can delete it in Settings → 랭킹 기록 삭제.
 
 ## 이미지
-- 스크린샷 iPhone 6.7형(1290×2796): screenshots/iphone-6.7-1~5.png
+- 스크린샷 iPhone 6.9형(1320×2868): screenshots/iphone-6.9-1~5.png (필수)
+- 스크린샷 iPhone 6.5형(1284×2778): screenshots/iphone-6.5-1~5.png (선택)
 - 스크린샷 Android(1080×1920): screenshots/android-1~5.png
 - 앱 아이콘 1024: ../docs/icons/icon-1024.png (Play 스토어 512: icon-512.png)
 - Play 그래픽 이미지(1024×500): feature-graphic.png
