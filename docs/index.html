@@ -883,8 +883,8 @@ function pastel(N){var o={},k;for(k in N){var h=N[k];if(typeof h!=='string'||h[0
   var t=l<70?0.10:0.16;r=Math.round(r+(255-r)*t);g=Math.round(g+(250-g)*t);b=Math.round(b+(252-b)*t);o[k]='#'+[r,g,b].map(function(v){return ('0'+Math.min(255,v).toString(16)).slice(-2)}).join('')}return o}
 function pxFace(g,H){var ink='#2A1E44',iris='#6F5BD8',ey=19;
   [[18,0],[27,1]].forEach(function(e){var x=e[0];if(H.patch&&e[1]===0){g.fillStyle='#3A2550';g.fillRect(17,19,5,4);g.fillRect(14,17,3,1);g.fillRect(22,17,5,1);return}
-    g.fillStyle=ink;g.fillRect(x,ey,3,4);g.fillStyle=iris;g.fillRect(x,ey+2,3,2);g.fillStyle=ink;g.fillRect(x+1,ey+3,1,1);
-    g.fillStyle='#FFFFFF';g.fillRect(x,ey,2,1);g.fillRect(x,ey+1,1,1);g.fillRect(x+2,ey+2,1,1);
+    g.fillStyle=ink;g.fillRect(x,ey,3,3);g.fillRect(x+1,ey+3,1,1);g.fillStyle=iris;g.fillRect(x+1,ey+2,2,1);
+    g.fillStyle='#FFFFFF';g.fillRect(x,ey,1,2);
     if(H.fem){g.fillStyle=ink;if(e[1]===0){g.fillRect(x-1,ey-1,1,1);g.fillRect(x,ey-1,3,1)}else{g.fillRect(x+3,ey-1,1,1);g.fillRect(x,ey-1,3,1)}}});
   g.fillStyle='#FF9EB5';g.fillRect(14,23,3,2);g.fillRect(31,23,3,2);g.fillStyle='#FFC7D4';g.fillRect(14,23,1,1);g.fillRect(31,23,1,1);
   if(!H.beard){g.fillStyle='#7A2E40';if(H.mouth==='smirk'){g.fillRect(24,24,2,1);g.fillRect(23,23,1,1)}else{g.fillRect(22,24,1,1);g.fillRect(23,25,2,1);g.fillRect(25,24,1,1)}}}
@@ -916,11 +916,14 @@ function pxQuant(src,P,maxCol,keepOL,shade,olc){
     for(i=0;i<out.length;i++)D[i]=out[i]}
   og.putImageData(od,0,0);return o}
 
-function pxFaceM(g,H){var ink='#2A1E2E',ey=25;
-  if(H.eye1){g.fillStyle=ink;g.fillRect(22,24,4,4);g.fillStyle='#fff';g.fillRect(22,24,2,1);g.fillRect(22,25,1,1)}
-  else [[19,0],[27,1]].forEach(function(e){var x=e[0];if(H.patch&&e[1]===0){g.fillStyle='#3E3046';g.fillRect(18,24,4,3);g.fillRect(16,22,2,1);g.fillRect(22,22,3,1);return}
-    g.fillStyle=ink;g.fillRect(x,ey,2,3);g.fillStyle='#FFFFFF';g.fillRect(x,ey,1,1);if(H.fem){g.fillStyle=ink;g.fillRect(e[1]?x+2:x-1,ey,1,1)}});
-  g.fillStyle='#FFB0C0';g.fillRect(16,29,2,1);g.fillRect(30,29,2,1);
+function pxFaceM(g,H){var ink='#2A1E2E',iris='#6A55C8',ey=23;
+  if(H.eye1){g.fillStyle=ink;g.fillRect(22,22,4,6);g.fillRect(21,23,6,4);g.fillStyle=iris;g.fillRect(22,25,4,2);g.fillStyle='#fff';g.fillRect(21,23,2,2);g.fillRect(25,25,1,1)}
+  else [[17,0],[27,1]].forEach(function(e){var x=e[0];if(H.patch&&e[1]===0){g.fillStyle='#3E3046';g.fillRect(16,22,6,6);g.fillRect(14,20,2,1);g.fillRect(22,20,3,1);return}
+    g.fillStyle=ink;g.fillRect(x+1,ey,2,1);g.fillRect(x,ey+1,4,3);g.fillRect(x+1,ey+4,2,1);
+    g.fillStyle=iris;g.fillRect(x+1,ey+3,2,1);g.fillRect(x+1,ey+4,2,1);
+    g.fillStyle='#FFFFFF';g.fillRect(x,ey+1,2,1);g.fillRect(x,ey+2,1,1);g.fillRect(x+3,ey+3,1,1);
+    if(H.fem){g.fillStyle=ink;g.fillRect(e[1]?x+4:x-1,ey,1,1)}});
+  g.fillStyle='#FFB0C0';g.fillRect(14,29,2,1);g.fillRect(32,29,2,1);
   if(!H.beard&&H.head!=='bull'){g.fillStyle='#5A3440';if(H.mouth==='smirk'){g.fillRect(24,29,1,1);g.fillRect(23,28,1,1)}else{g.fillRect(23,29,2,1)}}
   if(H.head==='bull'){g.fillStyle='#5A3440';g.fillRect(22,30,1,1);g.fillRect(25,30,1,1)}}
 function pxStar(g,x,y,c){g.fillStyle=OL;g.fillRect(x-1,y-3,3,7);g.fillRect(x-3,y-1,7,3);g.fillStyle=c;g.fillRect(x,y-2,1,5);g.fillRect(x-2,y,5,1)}
@@ -1348,7 +1351,7 @@ function showDetail(i,sh,fromOver){var sp=SPC[i],rec=D.dex[sp.k],known=rec&&(sh?
    +(rec?'<div class="info">'+skillLine(sp.k)+'</div><button class="btn green" id="tmB">'+(D.team.indexOf(sp.k)>=0?'✔ 팀에 있음':'🐾 팀에 넣기')+'</button>':'<div class="info">'+SK[skillType(sp.k)].ic+' 스킬: <b>'+SK[skillType(sp.k)].n+'</b></div>')
    +'<div class="tog"><button id="tN" class="'+(sh?'':'on')+'">기본</button><button id="tS" class="'+(sh?'on':'')+'">✨ 이로치</button></div><button class="btn gray" id="bB">도감으로</button>';
   showOv(h);drawOn($('big'),i,sh,!known);$('tN').onclick=function(){showDetail(i,false,fromOver)};$('tS').onclick=function(){showDetail(i,true,fromOver)};$('bB').onclick=function(){showDex(fromOver)};var tb=$('tmB');if(tb)tb.onclick=function(){if(D.team.indexOf(sp.k)>=0){showDetail(i,sh,fromOver);return}if(D.team.length>=3)D.team.pop();D.team.push(sp.k);sv();toast(sp.n+' 팀 합류! 다음 판부터 함께해요');showDetail(i,sh,fromOver)}}
-function showSettings(){showOv('<h2>⚙️ 설정</h2><div class="two"><button class="btn blue" id="mmB">'+(SND.m?'🎵 음악 켜짐':'🎵 음악 꺼짐')+'</button><button class="btn blue" id="msB">'+(SND.s?'🔊 효과음 켜짐':'🔇 효과음 꺼짐')+'</button></div><p class="sub">아이폰 무음 모드에서도 소리가 나요. 볼륨 버튼으로 조절하세요</p><button class="btn" id="hB">❓ 규칙 보기</button><button class="btn gray" id="nB">새 게임</button>'+(NICK?'<p class="sub">랭킹 닉네임: <b>'+esc(NICK)+'</b></p><button class="btn gray" id="rkDel">🏆 랭킹 기록 삭제</button>':'')+'<button class="btn gray" id="cB">닫기</button><p class="sub" style="margin-top:10px"><a href="privacy.html" style="color:#2B4FA8">개인정보 처리방침</a> · <a href="terms.html" style="color:#2B4FA8">이용약관</a><br>신화 블록 v2.4.0</p>');
+function showSettings(){showOv('<h2>⚙️ 설정</h2><div class="two"><button class="btn blue" id="mmB">'+(SND.m?'🎵 음악 켜짐':'🎵 음악 꺼짐')+'</button><button class="btn blue" id="msB">'+(SND.s?'🔊 효과음 켜짐':'🔇 효과음 꺼짐')+'</button></div><p class="sub">아이폰 무음 모드에서도 소리가 나요. 볼륨 버튼으로 조절하세요</p><button class="btn" id="hB">❓ 규칙 보기</button><button class="btn gray" id="nB">새 게임</button>'+(NICK?'<p class="sub">랭킹 닉네임: <b>'+esc(NICK)+'</b></p><button class="btn gray" id="rkDel">🏆 랭킹 기록 삭제</button>':'')+'<button class="btn gray" id="cB">닫기</button><p class="sub" style="margin-top:10px"><a href="privacy.html" style="color:#2B4FA8">개인정보 처리방침</a> · <a href="terms.html" style="color:#2B4FA8">이용약관</a><br>신화 블록 v2.4.1</p>');
   $('mmB').onclick=function(){SND.m=SND.m?0:1;setSnd();showSettings()};$('msB').onclick=function(){SND.s=SND.s?0:1;setSnd();showSettings()};
   $('hB').onclick=showHelp;$('nB').onclick=newGame;$('cB').onclick=hideOv;
   if($('rkDel')){var arm=false;$('rkDel').onclick=function(){if(!arm){arm=true;this.textContent='한 번 더 누르면 닉네임과 랭킹 기록이 지워져요';return}
