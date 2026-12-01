@@ -1,0 +1,5 @@
+로그인 없이 바로 플레이할 수 있는 블록 퍼즐 게임입니다. 결제·광고는 없습니다.
+첫 실행 시 튜토리얼이 나오며, 오른쪽 위 "건너뛰기"로 넘길 수 있습니다.
+선택 기능인 주간 랭킹은 익명 ID와 사용자가 정한 닉네임(욕설 필터 적용)을 사용하며, 게임 기록은 익명 ID로 자동 백업됩니다. 설정 → 랭킹 기록 삭제로 모든 서버 데이터를 지울 수 있습니다. 신고: jh.yoo.dev@gmail.com
+
+This is a block puzzle game. No login, no ads, no in-app purchases. A tutorial runs on first launch (tap "건너뛰기" at top right to skip). The optional weekly leaderboard uses an anonymous ID and a user-chosen, profanity-filtered nickname; game progress is backed up under the anonymous ID. Users can delete all server data in Settings → 랭킹 기록 삭제. Contact: jh.yoo.dev@gmail.com

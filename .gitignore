@@ -8,3 +8,8 @@ ios/App/build/
 ios/DerivedData/
 *.keystore
 *.jks
+
+# 앱스토어 API 키
+*.p8
+ios/App/fastlane/build/
+ios/App/fastlane/report.xml

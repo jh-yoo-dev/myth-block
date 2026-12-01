@@ -1,0 +1,57 @@
+# 신화 블록 — 앱스토어 자동 업로드
+# 필요한 환경 변수(맥미니 터미널에서 한 번 export):
+#   ASC_KEY_ID      App Store Connect API 키 ID
+#   ASC_ISSUER_ID   발급자 ID
+#   ASC_KEY_PATH    다운받은 AuthKey_XXXX.p8 파일 경로
+#   TEAM_ID         애플 개발자 팀 ID (developer.apple.com → Membership)
+default_platform(:ios)
+
+platform :ios do
+  def asc_key
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ENV.fetch("ASC_KEY_PATH"),
+      in_house: false
+    )
+  end
+
+  desc "웹 파일 복사 → 빌드 번호 올림 → 빌드 → TestFlight 업로드"
+  lane :beta do
+    key = asc_key
+    sh("cd ../../.. && npx cap sync ios")
+    update_code_signing_settings(
+      use_automatic_signing: true,
+      path: "App.xcodeproj",
+      team_id: ENV.fetch("TEAM_ID")
+    )
+    latest = latest_testflight_build_number(api_key: key, app_identifier: "dev.jhyoo.mythblock", initial_build_number: 0)
+    increment_build_number(xcodeproj: "App.xcodeproj", build_number: latest + 1)
+    build_app(
+      project: "App.xcodeproj",
+      scheme: "App",
+      configuration: "Release",
+      export_method: "app-store",
+      xcargs: "-allowProvisioningUpdates",
+      output_directory: "./build",
+      clean: true
+    )
+    upload_to_testflight(api_key: key, skip_waiting_for_build_processing: true)
+  end
+
+  desc "스토어 문구·스크린샷 업로드 (심사 제출은 하지 않음)"
+  lane :metadata do
+    deliver(
+      api_key: asc_key,
+      skip_binary_upload: true,
+      skip_app_version_update: false,
+      app_version: "1.0.0",
+      metadata_path: "./fastlane/metadata",
+      screenshots_path: "./fastlane/screenshots",
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      force: true
+    )
+  end
+end
