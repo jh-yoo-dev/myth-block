@@ -45,7 +45,7 @@ platform :ios do
       api_key: asc_key,
       skip_binary_upload: true,
       skip_app_version_update: false,
-      app_version: "1.0.0",
+      app_version: "1.0",
       metadata_path: "./fastlane/metadata",
       screenshots_path: "./fastlane/screenshots",
       overwrite_screenshots: true,
