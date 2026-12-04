@@ -62,3 +62,14 @@ fastlane metadata    # 설명·키워드·스크린샷·심사 메모 업로드
 
 ## 업데이트할 때
 웹 게임(`docs/`) 수정 → `cd ios/App && fastlane beta` → App Store Connect에서 새 버전(1.0.1) 만들고 빌드 선택 → 심사 제출
+
+## 보상형 광고 (AdMob, v2.7.0 / 앱 1.1)
+- 광고는 사용자가 "📺 광고 보고" 버튼을 누를 때만: 실패 시 이어하기(광고를 못 불러오면 무료로 이어하기), 스테이지 클리어·무한 모드 코인 한 번 더, 하루 3회 무료 소환
+- 맞춤형 광고 끔(npa), ATT 안 물음, 광고 등급 General(전체 이용가). 웹 버전엔 광고 없음
+- **지금은 구글 테스트 광고 ID**(수익 0). 실제 ID로 바꿀 곳 3군데:
+  1. `evoria6/ads.js`의 `AD_CFG` → `test:false`, `rewardIos`(보상형 광고 단위 ID) — Claude에게 ID를 알려 주면 바꿔 줌
+  2. `ios/App/App/Info.plist`의 `GADApplicationIdentifier` (앱 ID, `~`가 들어간 것)
+  3. (안드로이드 낼 때) `AndroidManifest.xml`의 `APPLICATION_ID`
+- 실제 ID로 바꾼 뒤 내 폰으로 테스트할 땐 AdMob ▸ 설정 ▸ 테스트 기기에 내 아이폰을 등록(내 광고를 직접 누르면 계정 정지 위험)
+- App Store Connect ▸ 앱 개인정보에 추가: 위치 ▸ 대략적 위치, 식별자 ▸ 기기 ID, 사용 데이터 ▸ 제품 상호 작용·광고 데이터, 진단 ▸ 충돌·성능 데이터 — 목적 "타사 광고"(진단은 "앱 기능"도), 사용자와 연결 "아니요", 추적 "아니요"
+- app-ads.txt: AdMob이 주는 한 줄을 개발자 웹사이트 도메인 최상위에 올려야 광고가 제대로 채워짐(나중에 `jh-yoo-dev.github.io` 저장소로)
