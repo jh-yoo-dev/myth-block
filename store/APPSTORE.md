@@ -66,7 +66,7 @@ fastlane metadata    # 설명·키워드·스크린샷·심사 메모 업로드
 ## 보상형 광고 (AdMob, v2.7.0 / 앱 1.1)
 - 광고는 사용자가 "📺 광고 보고" 버튼을 누를 때만: 실패 시 이어하기(광고를 못 불러오면 무료로 이어하기), 스테이지 클리어·무한 모드 코인 한 번 더, 하루 3회 무료 소환
 - 맞춤형 광고 끔(npa), ATT 안 물음, 광고 등급 General(전체 이용가). 웹 버전엔 광고 없음
-- **지금은 구글 테스트 광고 ID**(수익 0). 실제 ID로 바꿀 곳 3군데:
+- 실제 광고 ID 적용 완료(2026-12-04, iOS). 안드로이드는 아직 테스트 ID. ID를 바꿀 곳:
   1. `evoria6/ads.js`의 `AD_CFG` → `test:false`, `rewardIos`(보상형 광고 단위 ID) — Claude에게 ID를 알려 주면 바꿔 줌
   2. `ios/App/App/Info.plist`의 `GADApplicationIdentifier` (앱 ID, `~`가 들어간 것)
   3. (안드로이드 낼 때) `AndroidManifest.xml`의 `APPLICATION_ID`

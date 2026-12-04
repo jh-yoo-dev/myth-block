@@ -951,7 +951,7 @@ var _face=face;face=function(c,cx,cy,o){o=o||{};var o2={};for(var k in o)o2[k]=o
 
 // ===== 보상형 광고 (AdMob, 앱에서만) =====
 // 실제 ID를 받으면 AD_CFG만 바꾸면 됨. test:true인 동안은 구글 테스트 광고만 나옴(수익 0, 클릭해도 안전).
-var AD_CFG={test:true,rewardIos:'ca-app-pub-3940256099942544/1712485313',rewardAnd:'ca-app-pub-3940256099942544/5224354917',summonPerDay:3};
+var AD_CFG={test:false,rewardIos:'ca-app-pub-3854404117329295/2323438556',rewardAnd:'ca-app-pub-3940256099942544/5224354917',summonPerDay:3};
 function makeAds(env){
   var A={inited:false,ok:false,ready:false,loading:false,busy:false,fails:0,retryT:null,pending:null,watchT:null};
   function P(){return env.plugin()}
