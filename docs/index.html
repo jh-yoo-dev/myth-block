@@ -971,7 +971,7 @@ function makeAds(env){
     if(A.busy)return 'busy';
     if(!p){if(opt.fallback){onReward();return 'free'}return 'none'}
     if(!A.ready){A.load();if(opt.fallback&&A.fails>0){env.toast('지금은 광고가 없어서 그냥 드릴게요!');onReward();return 'free'}
-      env.toast('광고를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요');return 'wait'}
+      env.toast(A.fails>0?'지금은 볼 수 있는 광고가 없어요. 잠시 뒤 다시 눌러 주세요':'광고를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요');return 'wait'}
     A.busy=true;A.ready=false;A.pending={earned:false,fn:onReward,done:false,fb:!!opt.fallback};env.pause();
     var pd=A.pending;
     p.showRewardVideoAd().then(function(){pd.earned=true},function(){pd.failed=true;A._settle()});
