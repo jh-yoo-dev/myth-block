@@ -24,10 +24,13 @@
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
   #app{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));gap:5px;position:relative}
   .bar{display:flex;align-items:center;gap:5px;min-height:36px}
-  .grow{flex:1}
+  .grow{flex:1;min-width:0}
+  .bar{min-width:0}.bar>*{flex-shrink:0}
   .pill,.ib{background:linear-gradient(#4B7BE0,#2B4FA8);border:2.5px solid var(--ink);border-radius:11px;padding:2px 9px;font-family:"Galmuri11","Black Han Sans",sans-serif;font-size:16px;color:#fff;white-space:nowrap;
     text-shadow:0 2px 0 var(--ink),0 0 2px var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 var(--ink);position:relative}
   .ib{background:linear-gradient(#FFE066,#F7A600)}
+  @media (max-width:420px){.bar{gap:3px}.pill,.ib{padding:2px 6px;font-size:14px}}
+  @media (max-width:360px){.bar{gap:2px}.pill,.ib{padding:2px 4px;font-size:12px;border-width:2px}}
   .ib i{position:absolute;top:-7px;right:-5px;font-style:normal;background:#E5484D;border:2px solid var(--ink);border-radius:50%;min-width:19px;height:19px;font-size:11px;line-height:15px;text-align:center;padding:0 3px}
   #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
   #cv{touch-action:none;display:block}
@@ -1464,7 +1467,7 @@ function showTeam(back){var keys=Object.keys(D.dex).sort(function(a,b){return po
   $('tOk').onclick=function(){if(back)back();else{hideOv();if(!started){skills=D.team.filter(function(k){return D.dex[k]}).slice(0,3).map(function(k){var s=skillStat(k);s.charge=0;return s})}else toast('바뀐 팀은 다음 판부터 적용돼요')}}}
 function uiTop(){var nk=Object.keys(D.newKeys).length;
   $('top').innerHTML='<button class="pill" id="hmTop" style="background-color:#36508F">🏠</button><div class="pill" style="background-color:#8A6A10">🪙 '+(D.coins||0).toLocaleString()+'</div><div class="grow"></div><button class="pill" id="smTop" style="background-color:#7C4BD6">🔮 소환</button><button class="pill" id="teamB" style="background-color:#3E9B2A">🐾 팀</button><button class="ib" id="dexTop">📖'+(nk?'<i>'+nk+'</i>':'')+'</button><button class="pill" id="setB" style="background-color:#22346A">⚙️</button>';
-  $('dexTop').onclick=function(){showDex(false)};$('hmTop').onclick=showHome;$('smTop').onclick=function(){showSummon()};$('setB').onclick=showSettings;$('teamB').onclick=function(){showTeam()}}
+  $('dexTop').onclick=function(){showDex(false)};$('hmTop').onclick=showHome;$('smTop').onclick=function(){showSummon()};$('setB').onclick=function(){showSettings()};$('teamB').onclick=function(){showTeam()}}
 function showDex(fromOver,back){if(back)dexBack=back;else if(!fromOver)dexBack=null;D.newKeys={};sv();uiTop();var o=own();
   var h='<h2>📖 영웅 도감</h2><p class="sub">소환 '+(D.pulls||0)+'회 · 도감 '+o.n+'/'+NSP+' · 이로치 '+o.s+'/'+NSP+'</p><div class="info" style="padding:6px 10px">';
   for(var r=0;r<5;r++){var got=0,tot=0;for(var i=0;i<NSP;i++)if(SPC[i].r===r){tot++;if(D.dex[SPC[i].k])got++}
@@ -1482,9 +1485,9 @@ function showDetail(i,sh,fromOver){var sp=SPC[i],rec=D.dex[sp.k],known=rec&&(sh?
    +(rec?'<div class="info">'+skillLine(sp.k)+'</div><button class="btn green" id="tmB">'+(D.team.indexOf(sp.k)>=0?'✔ 팀에 있음':'🐾 팀에 넣기')+'</button>':'<div class="info">'+SK[skillType(sp.k)].ic+' 스킬: <b>'+SK[skillType(sp.k)].n+'</b></div>')
    +'<div class="tog"><button id="tN" class="'+(sh?'':'on')+'">기본</button><button id="tS" class="'+(sh?'on':'')+'">✨ 이로치</button></div><button class="btn gray" id="bB">도감으로</button>';
   showOv(h);drawOn($('big'),i,sh,!known);$('tN').onclick=function(){showDetail(i,false,fromOver)};$('tS').onclick=function(){showDetail(i,true,fromOver)};$('bB').onclick=function(){showDex(fromOver)};var tb=$('tmB');if(tb)tb.onclick=function(){if(D.team.indexOf(sp.k)>=0){showDetail(i,sh,fromOver);return}if(D.team.length>=3)D.team.pop();D.team.push(sp.k);sv();toast(sp.n+' 팀 합류! 다음 판부터 함께해요');showDetail(i,sh,fromOver)}}
-function showSettings(){showOv('<h2>⚙️ 설정</h2><div class="two"><button class="btn blue" id="mmB">'+(SND.m?'🎵 음악 켜짐':'🎵 음악 꺼짐')+'</button><button class="btn blue" id="msB">'+(SND.s?'🔊 효과음 켜짐':'🔇 효과음 꺼짐')+'</button></div><p class="sub">아이폰 무음 모드에서도 소리가 나요. 볼륨 버튼으로 조절하세요</p><button class="btn" id="hB">❓ 규칙 보기</button><button class="btn gray" id="nB">새 게임</button>'+(NICK?'<p class="sub">랭킹 닉네임: <b>'+esc(NICK)+'</b></p><button class="btn gray" id="rkDel">🏆 랭킹 기록 삭제</button>':'')+'<div class="two"><button class="btn green" id="bkB">☁️ 기록 백업</button><button class="btn gray" id="tuB">📘 튜토리얼</button></div><button class="btn gray" id="cB">닫기</button><p class="sub" style="margin-top:10px"><a href="privacy.html" style="color:#2B4FA8">개인정보 처리방침</a> · <a href="terms.html" style="color:#2B4FA8">이용약관</a><br>신화 블록 v2.8.0</p>');
-  $('mmB').onclick=function(){SND.m=SND.m?0:1;setSnd();showSettings()};$('msB').onclick=function(){SND.s=SND.s?0:1;setSnd();showSettings()};
-  $('hB').onclick=showHelp;$('nB').onclick=newGame;$('cB').onclick=hideOv;$('bkB').onclick=function(){showBackup()};$('tuB').onclick=startTutorial;
+function showSettings(back){showOv('<h2>⚙️ 설정</h2><div class="two"><button class="btn blue" id="mmB">'+(SND.m?'🎵 음악 켜짐':'🎵 음악 꺼짐')+'</button><button class="btn blue" id="msB">'+(SND.s?'🔊 효과음 켜짐':'🔇 효과음 꺼짐')+'</button></div><p class="sub">아이폰 무음 모드에서도 소리가 나요. 볼륨 버튼으로 조절하세요</p><button class="btn" id="hB">❓ 규칙 보기</button><button class="btn gray" id="nB">새 게임</button>'+(NICK?'<p class="sub">랭킹 닉네임: <b>'+esc(NICK)+'</b></p><button class="btn gray" id="rkDel">🏆 랭킹 기록 삭제</button>':'')+'<div class="two"><button class="btn green" id="bkB">☁️ 기록 백업</button><button class="btn gray" id="tuB">📘 튜토리얼</button></div><button class="btn gray" id="cB">닫기</button><p class="sub" style="margin-top:10px"><a href="privacy.html" style="color:#2B4FA8">개인정보 처리방침</a> · <a href="terms.html" style="color:#2B4FA8">이용약관</a><br>신화 블록 v2.8.1</p>');
+  $('mmB').onclick=function(){SND.m=SND.m?0:1;setSnd();showSettings(back)};$('msB').onclick=function(){SND.s=SND.s?0:1;setSnd();showSettings(back)};
+  $('hB').onclick=showHelp;$('nB').onclick=newGame;$('cB').onclick=back?back:hideOv;$('bkB').onclick=function(){showBackup()};$('tuB').onclick=startTutorial;
   if($('rkDel')){var arm=false;$('rkDel').onclick=function(){if(!arm){arm=true;this.textContent='한 번 더 누르면 닉네임과 랭킹 기록이 지워져요';return}
     this.textContent='삭제 중…';rpc('myth_delete_me').then(function(){NICK='';save('mbNick','');PEND=null;save('mbPend',null);lastRk=null;showSettings()}).catch(function(e){if($('rkDel'))$('rkDel').textContent=errMsg(e)})}}}
 function eggRow(){var h='<div class="eggs">';for(var t=0;t<5;t++)h+='<span><canvas id="eg'+t+'" width="68" height="68"></canvas>'+RN[t]+'</span>';return h+'</div>'}
@@ -1608,10 +1611,10 @@ function showHome(){playMusic('home');var o=own(),nx=D.st+1,st=stageInfo(nx);
    +'<button class="btn blue" id="hEn">♾️ 무한 모드 <small style="font-size:12px">· 주간 랭킹 · 최고 '+D.best.toLocaleString()+'</small></button>'
    +(function(){var b=dlyBadge(D);return '<div class="two"><button class="btn" style="background-color:#FF8FB3;position:relative" id="hAt">📅 출석'+bdg(b.att)+'</button><button class="btn" style="background-color:#2FB5A8;position:relative" id="hMs">📋 미션'+bdg(b.mis)+'</button></div>'})()
    +'<div class="two"><button class="btn" style="background-color:#B57BFF" id="hSm">🔮 소환</button><button class="btn green" id="hTm">🐾 팀 편성</button></div>'
-   +'<div class="two"><button class="btn gray" id="hMp">🗺️ 지도</button><button class="btn gray" id="hDx">📖 도감 '+o.n+'/'+NSP+'</button></div><button class="btn gray" id="hRk">🏆 랭킹</button>'
+   +'<div class="two"><button class="btn gray" id="hMp">🗺️ 지도</button><button class="btn gray" id="hDx">📖 도감 '+o.n+'/'+NSP+'</button></div><div class="two"><button class="btn gray" id="hRk">🏆 랭킹</button><button class="btn gray" id="hSet">⚙️ 설정</button></div>'
    +'<p class="sub">보유 🪙 '+D.coins.toLocaleString()+' · 팀 공격력 ⚔️ '+teamAtk(null)+'</p>';
   showOv(h);$('hSt').onclick=function(){showPrep(nx)};if($('hMp'))$('hMp').onclick=function(){showMap()};$('hEn').onclick=startEndless;$('hSm').onclick=function(){showSummon(showHome)};$('hTm').onclick=function(){showTeam(showHome)};
-  $('hDx').onclick=function(){showDex(false,showHome)};$('hRk').onclick=function(){showRank('week',showHome)};
+  $('hDx').onclick=function(){showDex(false,showHome)};$('hRk').onclick=function(){showRank('week',showHome)};$('hSet').onclick=function(){showSettings(showHome)};
   $('hAt').onclick=function(){showAttend(showHome)};$('hMs').onclick=function(){showMissions(showHome)};autoAttend()}
 
 
